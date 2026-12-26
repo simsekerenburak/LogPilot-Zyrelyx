@@ -1,0 +1,3 @@
+{"id":"G01","ts":"2026-12-20T10:00:00+03:00","service":"payments","level":"ERROR","code":"CPU_HIGH","message":"queue backlog growing depth high"}
+{"id":"G02","ts":"2026-12-20T10:00:01+03:00","service":"payments","level":"WARN","code":"UNKNOWN","message":"blorp zog unknown"}
+{"id":"G03","ts":"2026-12-20T10:00:02+03:00","service":"payments","level":"ERROR","code":"TIMEOUT","message":"storage call timed out request deadline exceeded"}
