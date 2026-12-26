@@ -1,0 +1,7 @@
+{"id":"D01","ts":"2026-12-20T09:00:00+03:00","service":"orders-service","level":"INFO","code":"CPU_HIGH","message":"CPU usage: 82%"}
+{"id":"D02","ts":"2026-12-20T09:02:00+03:00","service":"orders-service","level":"WARN","code":"CPU_HIGH","message":"CPU usage high: 85%"}
+{"id":"D03","ts":"2026-12-20T09:04:00+03:00","service":"orders-service","level":"WARN","code":"CPU_HIGH","message":"CPU usage high: 87%"}
+{"id":"D04","ts":"2026-12-20T09:06:00+03:00","service":"orders-service","level":"WARN","code":"CPU_HIGH","message":"CPU usage high: 84%"}
+{"id":"D05","ts":"2026-12-20T09:08:00+03:00","service":"orders-service","level":"INFO","code":"CPU_HIGH","message":"CPU usage: 61%"}
+{"id":"D06","ts":"2026-12-20T09:09:00+03:00","service":"orders-service","level":"WARN","code":"QUEUE_HIGH","message":"Queue depth: 75"}
+{invalid synthetic line}
