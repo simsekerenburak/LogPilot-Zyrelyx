@@ -1,0 +1,9 @@
+{"id":"A01","ts":"2026-12-20T10:00:00Z","service":"gateway","level":"WARN","code":"LATENCY","message":"Yanıt gecikmesi 600 ms"}
+{"id":"A02","ts":"2026-12-20T10:00:02Z","service":"gateway","level":"WARN","code":"LATENCY","message":"Yanıt gecikmesi 790 ms"}
+{"id":"A03","ts":"2026-12-20T10:00:03Z","service":"gateway","level":"ERROR","code":"LATENCY","message":"Yanıt gecikmesi 1100 ms"}
+{"id":"B01","ts":"2026-12-20T10:00:01Z","service":"worker","level":"WARN","code":"QUEUE_HIGH","message":"İş kuyruğunda 74 öğe"}
+{"id":"B02","ts":"2026-12-20T10:00:04Z","service":"worker","level":"WARN","code":"QUEUE_HIGH","message":"İş kuyruğunda 93 öğe"}
+{"id":"C01","ts":"2026-12-20T10:00:05Z","service":"storage","level":"CRITICAL","code":"TIMEOUT","message":"Sentetik depolama isteği zaman aşımı"}
+{"id":"C02","ts":"2026-12-20T10:00:06Z","service":"storage","level":"INFO","code":"STATUS","message":"Durum yoklaması kaydedildi"}
+{"id":"A01","ts":"2026-12-20T10:00:00Z","service":"gateway","level":"WARN","code":"LATENCY","message":"Yanıt gecikmesi 600 ms"}
+{bozuk JSON}
