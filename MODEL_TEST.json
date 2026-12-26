@@ -1,0 +1,195 @@
+{
+  "training_phrases": 30,
+  "handwritten_test_cases": 12,
+  "correct_classifications": 10,
+  "correct_abstentions": 2,
+  "wrong_classifications": 0,
+  "limitations": "Synthetic, author-written development examples only; not a production evaluation or confidence calibration.",
+  "observations": [
+    {
+      "expected": "CPU",
+      "text": "processor cores show elevated utilization",
+      "observed": {
+        "label": "CPU",
+        "status": "classified",
+        "matched_terms": [
+          "cores",
+          "elevated",
+          "processor",
+          "utilization"
+        ],
+        "margin": 3.914,
+        "alternative": "ERROR_RATE"
+      }
+    },
+    {
+      "expected": "CPU",
+      "text": "CPU usage keeps rising",
+      "observed": {
+        "label": "CPU",
+        "status": "classified",
+        "matched_terms": [
+          "cpu",
+          "rising",
+          "usage"
+        ],
+        "margin": 2.922,
+        "alternative": "ERROR_RATE"
+      }
+    },
+    {
+      "expected": "LATENCY",
+      "text": "request response duration increased",
+      "observed": {
+        "label": "LATENCY",
+        "status": "classified",
+        "matched_terms": [
+          "duration",
+          "increased",
+          "request",
+          "response"
+        ],
+        "margin": 3.136,
+        "alternative": "ERROR_RATE"
+      }
+    },
+    {
+      "expected": "LATENCY",
+      "text": "gateway latency above target",
+      "observed": {
+        "label": "LATENCY",
+        "status": "classified",
+        "matched_terms": [
+          "above",
+          "gateway",
+          "latency",
+          "target"
+        ],
+        "margin": 2.443,
+        "alternative": "ERROR_RATE"
+      }
+    },
+    {
+      "expected": "QUEUE",
+      "text": "pending jobs queue backlog rose",
+      "observed": {
+        "label": "QUEUE",
+        "status": "classified",
+        "matched_terms": [
+          "backlog",
+          "jobs",
+          "pending",
+          "queue"
+        ],
+        "margin": 5.556,
+        "alternative": "CPU"
+      }
+    },
+    {
+      "expected": "QUEUE",
+      "text": "queue depth is growing",
+      "observed": {
+        "label": "QUEUE",
+        "status": "classified",
+        "matched_terms": [
+          "depth",
+          "growing",
+          "queue"
+        ],
+        "margin": 3.839,
+        "alternative": "CPU"
+      }
+    },
+    {
+      "expected": "ERROR_RATE",
+      "text": "failed requests error ratio climbs",
+      "observed": {
+        "label": "ERROR_RATE",
+        "status": "classified",
+        "matched_terms": [
+          "error",
+          "failed",
+          "ratio",
+          "requests"
+        ],
+        "margin": 4.927,
+        "alternative": "CPU"
+      }
+    },
+    {
+      "expected": "ERROR_RATE",
+      "text": "request error rate above objective",
+      "observed": {
+        "label": "ERROR_RATE",
+        "status": "classified",
+        "matched_terms": [
+          "above",
+          "error",
+          "objective",
+          "rate",
+          "request"
+        ],
+        "margin": 2.25,
+        "alternative": "LATENCY"
+      }
+    },
+    {
+      "expected": "TIMEOUT",
+      "text": "storage call timed out",
+      "observed": {
+        "label": "TIMEOUT",
+        "status": "classified",
+        "matched_terms": [
+          "call",
+          "out",
+          "storage",
+          "timed"
+        ],
+        "margin": 4.844,
+        "alternative": "CPU"
+      }
+    },
+    {
+      "expected": "TIMEOUT",
+      "text": "operation timeout exceeded deadline",
+      "observed": {
+        "label": "TIMEOUT",
+        "status": "classified",
+        "matched_terms": [
+          "deadline",
+          "exceeded",
+          "operation",
+          "timeout"
+        ],
+        "margin": 4.556,
+        "alternative": "CPU"
+      }
+    },
+    {
+      "expected": null,
+      "text": "unknown telemetry blorp",
+      "observed": {
+        "label": null,
+        "status": "insufficient_vocabulary",
+        "matched_terms": [],
+        "margin": null
+      }
+    },
+    {
+      "expected": null,
+      "text": "CPU load and queue backlog",
+      "observed": {
+        "label": null,
+        "status": "ambiguous",
+        "matched_terms": [
+          "backlog",
+          "cpu",
+          "load",
+          "queue"
+        ],
+        "margin": 0.468,
+        "alternative": "CPU"
+      }
+    }
+  ]
+}
