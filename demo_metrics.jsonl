@@ -1,0 +1,8 @@
+{"metric_id":"M01","service":"orders-service","kind":"CPU","ts":"2026-12-20T09:00:00+03:00","value":82}
+{"metric_id":"M02","service":"orders-service","kind":"CPU","ts":"2026-12-20T09:02:00+03:00","value":85}
+{"metric_id":"M03","service":"orders-service","kind":"CPU","ts":"2026-12-20T09:04:00+03:00","value":87}
+{"metric_id":"M04","service":"orders-service","kind":"CPU","ts":"2026-12-20T09:06:00+03:00","value":84}
+{"metric_id":"M05","service":"orders-service","kind":"CPU","ts":"2026-12-20T09:08:00+03:00","value":61}
+{"metric_id":"M06","service":"orders-service","kind":"QUEUE","ts":"2026-12-20T09:09:00+03:00","value":75}
+{"metric_id":"M07","service":"other-service","kind":"CPU","ts":"2026-12-20T09:04:00+03:00","value":99}
+{"metric_id":"M08","service":"orders-service","kind":"CPU","ts":"2026-12-20T11:00:00+03:00","value":5}
