@@ -1,0 +1,884 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/?scenario=orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/report?scenario=orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/review",
+      "status": 303
+    },
+    {
+      "method": "POST",
+      "path": "/review",
+      "status": 303
+    },
+    {
+      "method": "GET",
+      "path": "/?scenario=orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/report?scenario=orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/report?scenario=guardrails",
+      "status": 200
+    }
+  ],
+  "before": {
+    "report": {
+      "policy": "v3.0",
+      "incidents": [
+        {
+          "id": "28e30a0dadc196f2c2e1771caa5e94cc3a9fb6d12a0a77b094a254a15d6661c3",
+          "service": "orders-service",
+          "code": "CPU_HIGH",
+          "severity": "WARN",
+          "count": 3,
+          "score": 12,
+          "evidence": [
+            {
+              "id": "D02",
+              "ts": "2026-12-20T09:02:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 85%"
+            },
+            {
+              "id": "D03",
+              "ts": "2026-12-20T09:04:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 87%"
+            },
+            {
+              "id": "D04",
+              "ts": "2026-12-20T09:06:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 84%"
+            }
+          ],
+          "suggested_check": "Kan\u0131t zamanlar\u0131na ait CPU kullan\u0131m \u00f6l\u00e7\u00fcmlerini kar\u015f\u0131la\u015ft\u0131r.",
+          "router": {
+            "label": "CPU",
+            "status": "classified",
+            "matched_terms": [
+              "cpu",
+              "high",
+              "usage"
+            ],
+            "margin": 2.922,
+            "alternative": "QUEUE"
+          },
+          "route": "CPU",
+          "route_conflict": false,
+          "tools": {
+            "metric_timeline": {
+              "status": "ok",
+              "observations": [
+                {
+                  "metric_id": "M01",
+                  "ts": "2026-12-20T09:00:00+03:00",
+                  "value": 82,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M02",
+                  "ts": "2026-12-20T09:02:00+03:00",
+                  "value": 85,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M03",
+                  "ts": "2026-12-20T09:04:00+03:00",
+                  "value": 87,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M04",
+                  "ts": "2026-12-20T09:06:00+03:00",
+                  "value": 84,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M05",
+                  "ts": "2026-12-20T09:08:00+03:00",
+                  "value": 61,
+                  "unit": "%"
+                }
+              ],
+              "ignored_invalid": 0,
+              "scope": {
+                "service": "orders-service",
+                "kind": "CPU",
+                "start": "2026-12-20T08:57:00+03:00",
+                "end": "2026-12-20T09:11:00+03:00"
+              }
+            },
+            "runbook": {
+              "status": "ok",
+              "ref": "RB-CPU-01",
+              "check": "Review CPU utilization and request load during the alert interval. Check whether the newest reading remains elevated.",
+              "limit": "Measurements alone do not establish causality."
+            }
+          },
+          "metric_summary": {
+            "status": "observed",
+            "trend": "falling",
+            "minimum": 61,
+            "maximum": 87,
+            "latest": 61,
+            "unit": "%",
+            "metric_ids": [
+              "M01",
+              "M02",
+              "M03",
+              "M04",
+              "M05"
+            ]
+          },
+          "state": "evidence_ready",
+          "recommendation": "Review CPU utilization and request load during the alert interval. Check whether the newest reading remains elevated.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "3 alert(s); severity WARN",
+              "evidence_ids": [
+                "D02",
+                "D03",
+                "D04"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "classified",
+              "detail": "CPU"
+            },
+            {
+              "stage": "metric_timeline",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "runbook",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "verify",
+              "status": "evidence_ready",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": [
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05"
+              ]
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "8a5f8f463b43e65c58742d00ab2b5f4f2c0250cf4df7dd3f99cff8ba398ffea8"
+        },
+        {
+          "id": "129742309ff8b0e73fe64c84773727b679027607ed9a770fc8c6b8247bceed15",
+          "service": "orders-service",
+          "code": "QUEUE_HIGH",
+          "severity": "WARN",
+          "count": 1,
+          "score": 10,
+          "evidence": [
+            {
+              "id": "D06",
+              "ts": "2026-12-20T09:09:00+03:00",
+              "level": "WARN",
+              "message": "Queue depth: 75"
+            }
+          ],
+          "suggested_check": "Kan\u0131t zamanlar\u0131ndaki kuyruk derinli\u011fini kar\u015f\u0131la\u015ft\u0131r.",
+          "router": {
+            "label": "QUEUE",
+            "status": "classified",
+            "matched_terms": [
+              "depth",
+              "queue"
+            ],
+            "margin": 3.157,
+            "alternative": "CPU"
+          },
+          "route": "QUEUE",
+          "route_conflict": false,
+          "tools": {
+            "metric_timeline": {
+              "status": "ok",
+              "observations": [
+                {
+                  "metric_id": "M06",
+                  "ts": "2026-12-20T09:09:00+03:00",
+                  "value": 75,
+                  "unit": "items"
+                }
+              ],
+              "ignored_invalid": 0,
+              "scope": {
+                "service": "orders-service",
+                "kind": "QUEUE",
+                "start": "2026-12-20T09:04:00+03:00",
+                "end": "2026-12-20T09:14:00+03:00"
+              }
+            },
+            "runbook": {
+              "status": "ok",
+              "ref": "RB-QUEUE-01",
+              "check": "Review queue depth and compare enqueue/dequeue rates for the interval.",
+              "limit": "Only queue depth is available in the demo."
+            }
+          },
+          "metric_summary": {
+            "status": "observed",
+            "trend": "single_reading",
+            "minimum": 75,
+            "maximum": 75,
+            "latest": 75,
+            "unit": "items",
+            "metric_ids": [
+              "M06"
+            ]
+          },
+          "state": "evidence_ready",
+          "recommendation": "Review queue depth and compare enqueue/dequeue rates for the interval.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "1 alert(s); severity WARN",
+              "evidence_ids": [
+                "D06"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "classified",
+              "detail": "QUEUE"
+            },
+            {
+              "stage": "metric_timeline",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "runbook",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "verify",
+              "status": "evidence_ready",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": [
+                "M06"
+              ]
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "aaf5e756967b54eb831de6c476745e53439da45c895dcae4f4f395150e4b3094"
+        }
+      ],
+      "issues": [
+        {
+          "line": 7,
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      ],
+      "tools_executed": 4,
+      "external_actions": 0,
+      "run_id": "e834c6c610b6f6fb5e8e3fb4aea1222ec147e1f6f18ca42f4b5fc3d7de9959a1",
+      "metric_issues": []
+    },
+    "reviews": [],
+    "invalid_audit": 0
+  },
+  "after": {
+    "report": {
+      "policy": "v3.0",
+      "incidents": [
+        {
+          "id": "28e30a0dadc196f2c2e1771caa5e94cc3a9fb6d12a0a77b094a254a15d6661c3",
+          "service": "orders-service",
+          "code": "CPU_HIGH",
+          "severity": "WARN",
+          "count": 3,
+          "score": 12,
+          "evidence": [
+            {
+              "id": "D02",
+              "ts": "2026-12-20T09:02:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 85%"
+            },
+            {
+              "id": "D03",
+              "ts": "2026-12-20T09:04:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 87%"
+            },
+            {
+              "id": "D04",
+              "ts": "2026-12-20T09:06:00+03:00",
+              "level": "WARN",
+              "message": "CPU usage high: 84%"
+            }
+          ],
+          "suggested_check": "Kan\u0131t zamanlar\u0131na ait CPU kullan\u0131m \u00f6l\u00e7\u00fcmlerini kar\u015f\u0131la\u015ft\u0131r.",
+          "router": {
+            "label": "CPU",
+            "status": "classified",
+            "matched_terms": [
+              "cpu",
+              "high",
+              "usage"
+            ],
+            "margin": 2.922,
+            "alternative": "QUEUE"
+          },
+          "route": "CPU",
+          "route_conflict": false,
+          "tools": {
+            "metric_timeline": {
+              "status": "ok",
+              "observations": [
+                {
+                  "metric_id": "M01",
+                  "ts": "2026-12-20T09:00:00+03:00",
+                  "value": 82,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M02",
+                  "ts": "2026-12-20T09:02:00+03:00",
+                  "value": 85,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M03",
+                  "ts": "2026-12-20T09:04:00+03:00",
+                  "value": 87,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M04",
+                  "ts": "2026-12-20T09:06:00+03:00",
+                  "value": 84,
+                  "unit": "%"
+                },
+                {
+                  "metric_id": "M05",
+                  "ts": "2026-12-20T09:08:00+03:00",
+                  "value": 61,
+                  "unit": "%"
+                }
+              ],
+              "ignored_invalid": 0,
+              "scope": {
+                "service": "orders-service",
+                "kind": "CPU",
+                "start": "2026-12-20T08:57:00+03:00",
+                "end": "2026-12-20T09:11:00+03:00"
+              }
+            },
+            "runbook": {
+              "status": "ok",
+              "ref": "RB-CPU-01",
+              "check": "Review CPU utilization and request load during the alert interval. Check whether the newest reading remains elevated.",
+              "limit": "Measurements alone do not establish causality."
+            }
+          },
+          "metric_summary": {
+            "status": "observed",
+            "trend": "falling",
+            "minimum": 61,
+            "maximum": 87,
+            "latest": 61,
+            "unit": "%",
+            "metric_ids": [
+              "M01",
+              "M02",
+              "M03",
+              "M04",
+              "M05"
+            ]
+          },
+          "state": "evidence_ready",
+          "recommendation": "Review CPU utilization and request load during the alert interval. Check whether the newest reading remains elevated.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "3 alert(s); severity WARN",
+              "evidence_ids": [
+                "D02",
+                "D03",
+                "D04"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "classified",
+              "detail": "CPU"
+            },
+            {
+              "stage": "metric_timeline",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "runbook",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "verify",
+              "status": "evidence_ready",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": [
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05"
+              ]
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "8a5f8f463b43e65c58742d00ab2b5f4f2c0250cf4df7dd3f99cff8ba398ffea8"
+        },
+        {
+          "id": "129742309ff8b0e73fe64c84773727b679027607ed9a770fc8c6b8247bceed15",
+          "service": "orders-service",
+          "code": "QUEUE_HIGH",
+          "severity": "WARN",
+          "count": 1,
+          "score": 10,
+          "evidence": [
+            {
+              "id": "D06",
+              "ts": "2026-12-20T09:09:00+03:00",
+              "level": "WARN",
+              "message": "Queue depth: 75"
+            }
+          ],
+          "suggested_check": "Kan\u0131t zamanlar\u0131ndaki kuyruk derinli\u011fini kar\u015f\u0131la\u015ft\u0131r.",
+          "router": {
+            "label": "QUEUE",
+            "status": "classified",
+            "matched_terms": [
+              "depth",
+              "queue"
+            ],
+            "margin": 3.157,
+            "alternative": "CPU"
+          },
+          "route": "QUEUE",
+          "route_conflict": false,
+          "tools": {
+            "metric_timeline": {
+              "status": "ok",
+              "observations": [
+                {
+                  "metric_id": "M06",
+                  "ts": "2026-12-20T09:09:00+03:00",
+                  "value": 75,
+                  "unit": "items"
+                }
+              ],
+              "ignored_invalid": 0,
+              "scope": {
+                "service": "orders-service",
+                "kind": "QUEUE",
+                "start": "2026-12-20T09:04:00+03:00",
+                "end": "2026-12-20T09:14:00+03:00"
+              }
+            },
+            "runbook": {
+              "status": "ok",
+              "ref": "RB-QUEUE-01",
+              "check": "Review queue depth and compare enqueue/dequeue rates for the interval.",
+              "limit": "Only queue depth is available in the demo."
+            }
+          },
+          "metric_summary": {
+            "status": "observed",
+            "trend": "single_reading",
+            "minimum": 75,
+            "maximum": 75,
+            "latest": 75,
+            "unit": "items",
+            "metric_ids": [
+              "M06"
+            ]
+          },
+          "state": "evidence_ready",
+          "recommendation": "Review queue depth and compare enqueue/dequeue rates for the interval.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "1 alert(s); severity WARN",
+              "evidence_ids": [
+                "D06"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "classified",
+              "detail": "QUEUE"
+            },
+            {
+              "stage": "metric_timeline",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "runbook",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "verify",
+              "status": "evidence_ready",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": [
+                "M06"
+              ]
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "aaf5e756967b54eb831de6c476745e53439da45c895dcae4f4f395150e4b3094"
+        }
+      ],
+      "issues": [
+        {
+          "line": 7,
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      ],
+      "tools_executed": 4,
+      "external_actions": 0,
+      "run_id": "e834c6c610b6f6fb5e8e3fb4aea1222ec147e1f6f18ca42f4b5fc3d7de9959a1",
+      "metric_issues": []
+    },
+    "reviews": [
+      {
+        "at": "2026-12-23T12:43:39.670752+00:00",
+        "review_id": "8a5f8f463b43e65c58742d00ab2b5f4f2c0250cf4df7dd3f99cff8ba398ffea8",
+        "incident_id": "28e30a0dadc196f2c2e1771caa5e94cc3a9fb6d12a0a77b094a254a15d6661c3",
+        "run_id": "e834c6c610b6f6fb5e8e3fb4aea1222ec147e1f6f18ca42f4b5fc3d7de9959a1",
+        "selection": "approve",
+        "executed": false,
+        "local_only": true,
+        "evidence_ids": [
+          "D02",
+          "D03",
+          "D04"
+        ],
+        "metric_ids": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05"
+        ]
+      },
+      {
+        "at": "2026-12-23T12:43:39.672482+00:00",
+        "review_id": "aaf5e756967b54eb831de6c476745e53439da45c895dcae4f4f395150e4b3094",
+        "incident_id": "129742309ff8b0e73fe64c84773727b679027607ed9a770fc8c6b8247bceed15",
+        "run_id": "e834c6c610b6f6fb5e8e3fb4aea1222ec147e1f6f18ca42f4b5fc3d7de9959a1",
+        "selection": "reject",
+        "executed": false,
+        "local_only": true,
+        "evidence_ids": [
+          "D06"
+        ],
+        "metric_ids": [
+          "M06"
+        ]
+      }
+    ],
+    "invalid_audit": 0
+  },
+  "guardrails": {
+    "report": {
+      "policy": "v3.0",
+      "incidents": [
+        {
+          "id": "f0a549d88e0bcedb1de747f95ed976222753a38a1ce62afaa89ccac92e598b0f",
+          "service": "payments",
+          "code": "CPU_HIGH",
+          "severity": "ERROR",
+          "count": 1,
+          "score": 20,
+          "evidence": [
+            {
+              "id": "G01",
+              "ts": "2026-12-20T10:00:00+03:00",
+              "level": "ERROR",
+              "message": "queue backlog growing depth high"
+            }
+          ],
+          "suggested_check": "Kan\u0131t zamanlar\u0131na ait CPU kullan\u0131m \u00f6l\u00e7\u00fcmlerini kar\u015f\u0131la\u015ft\u0131r.",
+          "router": {
+            "label": "QUEUE",
+            "status": "classified",
+            "matched_terms": [
+              "backlog",
+              "depth",
+              "growing",
+              "high",
+              "queue"
+            ],
+            "margin": 5.428,
+            "alternative": "CPU"
+          },
+          "route": null,
+          "route_conflict": true,
+          "tools": {},
+          "metric_summary": {
+            "status": "unavailable",
+            "trend": "unknown",
+            "metric_ids": []
+          },
+          "state": "manual_triage",
+          "recommendation": "Inspect the original evidence manually; the model did not authorize a tool route.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "1 alert(s); severity ERROR",
+              "evidence_ids": [
+                "G01"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "conflict",
+              "detail": "Alert code and model disagree"
+            },
+            {
+              "stage": "tools",
+              "status": "skipped",
+              "detail": "Guardrail: no safe route"
+            },
+            {
+              "stage": "verify",
+              "status": "manual_triage",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": []
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "4ca641c148d1e60a6b932f25f066df8e711c4c3aff9b2103cbff8d5e205a10c8"
+        },
+        {
+          "id": "d6231106e3e97561eb715df921f7b77b46298e49a501bdbf5d0aa1a367069283",
+          "service": "payments",
+          "code": "TIMEOUT",
+          "severity": "ERROR",
+          "count": 1,
+          "score": 20,
+          "evidence": [
+            {
+              "id": "G03",
+              "ts": "2026-12-20T10:00:02+03:00",
+              "level": "ERROR",
+              "message": "storage call timed out request deadline exceeded"
+            }
+          ],
+          "suggested_check": "Kan\u0131t sat\u0131rlar\u0131nda hangi \u00e7a\u011fr\u0131lar\u0131n zaman a\u015f\u0131m\u0131na u\u011frad\u0131\u011f\u0131n\u0131 incele.",
+          "router": {
+            "label": "TIMEOUT",
+            "status": "classified",
+            "matched_terms": [
+              "call",
+              "deadline",
+              "exceeded",
+              "out",
+              "request",
+              "storage",
+              "timed"
+            ],
+            "margin": 6.807,
+            "alternative": "LATENCY"
+          },
+          "route": "TIMEOUT",
+          "route_conflict": false,
+          "tools": {
+            "metric_timeline": {
+              "status": "no_data",
+              "observations": [],
+              "ignored_invalid": 0,
+              "scope": {
+                "service": "payments",
+                "kind": "TIMEOUT",
+                "start": "2026-12-20T09:55:02+03:00",
+                "end": "2026-12-20T10:05:02+03:00"
+              }
+            },
+            "runbook": {
+              "status": "ok",
+              "ref": "RB-TIME-01",
+              "check": "Review timed-out call counts and compare event timing with service status.",
+              "limit": "Underlying network state has not been measured."
+            }
+          },
+          "metric_summary": {
+            "status": "unavailable",
+            "trend": "unknown",
+            "metric_ids": []
+          },
+          "state": "evidence_missing",
+          "recommendation": "Obtain missing local measurements or runbook context before drawing a conclusion.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "1 alert(s); severity ERROR",
+              "evidence_ids": [
+                "G03"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "classified",
+              "detail": "TIMEOUT"
+            },
+            {
+              "stage": "metric_timeline",
+              "status": "no_data",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "runbook",
+              "status": "ok",
+              "detail": "Read-only local data"
+            },
+            {
+              "stage": "verify",
+              "status": "evidence_missing",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": []
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "f6c6d2ce1b9c31bd1e650591702225e53e45d0037471292a865788b08d276de3"
+        },
+        {
+          "id": "5d57742cd1830afa3e139bec92aab8f353848372a8df767cda20bac9cfbce7b6",
+          "service": "payments",
+          "code": "UNKNOWN",
+          "severity": "WARN",
+          "count": 1,
+          "score": 10,
+          "evidence": [
+            {
+              "id": "G02",
+              "ts": "2026-12-20T10:00:01+03:00",
+              "level": "WARN",
+              "message": "blorp zog unknown"
+            }
+          ],
+          "suggested_check": "Kan\u0131t sat\u0131rlar\u0131n\u0131 ve ayn\u0131 zaman aral\u0131\u011f\u0131ndaki servis durumunu incele.",
+          "router": {
+            "label": null,
+            "status": "insufficient_vocabulary",
+            "matched_terms": [],
+            "margin": null
+          },
+          "route": null,
+          "route_conflict": false,
+          "tools": {},
+          "metric_summary": {
+            "status": "unavailable",
+            "trend": "unknown",
+            "metric_ids": []
+          },
+          "state": "manual_triage",
+          "recommendation": "Inspect the original evidence manually; the model did not authorize a tool route.",
+          "trace": [
+            {
+              "stage": "group",
+              "status": "ok",
+              "detail": "1 alert(s); severity WARN",
+              "evidence_ids": [
+                "G02"
+              ]
+            },
+            {
+              "stage": "route",
+              "status": "insufficient_vocabulary",
+              "detail": "No safe ML route"
+            },
+            {
+              "stage": "tools",
+              "status": "skipped",
+              "detail": "Guardrail: no safe route"
+            },
+            {
+              "stage": "verify",
+              "status": "manual_triage",
+              "detail": "No root-cause or recovery claim; evidence only",
+              "metric_ids": []
+            },
+            {
+              "stage": "review_gate",
+              "status": "waiting",
+              "detail": "Human may record review or rejection. No operation is executed."
+            }
+          ],
+          "review_id": "e7bb3a93cd965ce3296c0465a13ded16b714b3828eb52e3e388c3be72075aef0"
+        }
+      ],
+      "issues": [],
+      "tools_executed": 2,
+      "external_actions": 0,
+      "run_id": "996ba5d80629a2296ce154bc5dbd9c26f58c842361eea8c74fe83ef8812003d9",
+      "metric_issues": []
+    },
+    "reviews": [],
+    "invalid_audit": 0
+  }
+}
