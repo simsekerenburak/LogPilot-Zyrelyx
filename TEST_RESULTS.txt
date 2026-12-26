@@ -1,0 +1,53 @@
+test_bounded_inputs (test_agent.AgentTests.test_bounded_inputs) ... ok
+test_cli_real (test_agent.AgentTests.test_cli_real) ... ok
+test_full_workflow_and_evidence (test_agent.AgentTests.test_full_workflow_and_evidence) ... ok
+test_guardrails_and_tool_budget (test_agent.AgentTests.test_guardrails_and_tool_budget) ... ok
+test_html_escape (test_agent.AgentTests.test_html_escape) ... ok
+test_http_review_export_and_prg (test_agent.AgentTests.test_http_review_export_and_prg) ... 127.0.0.1 - - [23/Dec/2026 15:42:19] "GET /?scenario=orders HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:19] code 403, message Forbidden
+127.0.0.1 - - [23/Dec/2026 15:42:19] "POST /review HTTP/1.1" 403 -
+127.0.0.1 - - [23/Dec/2026 15:42:19] "POST /review HTTP/1.1" 303 -
+127.0.0.1 - - [23/Dec/2026 15:42:19] "POST /review HTTP/1.1" 303 -
+127.0.0.1 - - [23/Dec/2026 15:42:19] "GET /report?scenario=orders HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:19] code 400, message Bad Request
+127.0.0.1 - - [23/Dec/2026 15:42:19] "GET /?scenario=bad HTTP/1.1" 400 -
+ok
+test_input_order_stable_without_invalid_rows (test_agent.AgentTests.test_input_order_stable_without_invalid_rows) ... ok
+test_malformed_audit_ignored (test_agent.AgentTests.test_malformed_audit_ignored) ... ok
+test_metric_isolation_invalid_and_missing (test_agent.AgentTests.test_metric_isolation_invalid_and_missing) ... ok
+test_model_baseline (test_agent.AgentTests.test_model_baseline) ... ok
+test_model_failure_abstains (test_agent.AgentTests.test_model_failure_abstains) ... ok
+test_readonly_host_rejects_review (test_agent.AgentTests.test_readonly_host_rejects_review) ... 127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] code 403, message Read-only mode
+127.0.0.1 - - [23/Dec/2026 15:42:20] "POST /review HTTP/1.1" 403 -
+ok
+test_review_binding_to_metric_state (test_agent.AgentTests.test_review_binding_to_metric_state) ... ok
+test_tool_failure_no_claim (test_agent.AgentTests.test_tool_failure_no_claim) ... ok
+test_bad_and_duplicate_lines (test_logpilot.Tests.test_bad_and_duplicate_lines) ... ok
+test_cli_end_to_end (test_logpilot.Tests.test_cli_end_to_end) ... ok
+test_decision_does_not_transfer_to_changed_evidence (test_logpilot.Tests.test_decision_does_not_transfer_to_changed_evidence) ... ok
+test_decisions_append_and_no_execution (test_logpilot.Tests.test_decisions_append_and_no_execution) ... ok
+test_group_isolated_by_service_and_code (test_logpilot.Tests.test_group_isolated_by_service_and_code) ... ok
+test_html_escapes_log_message (test_logpilot.Tests.test_html_escapes_log_message) ... ok
+test_input_order_for_valid_events (test_logpilot.Tests.test_input_order_for_valid_events) ... ok
+test_latest_decision_persistence_and_bad_record (test_logpilot.Tests.test_latest_decision_persistence_and_bad_record) ... ok
+test_loopback_ui_get_and_post (test_logpilot.Tests.test_loopback_ui_get_and_post) ... 127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] code 403, message Forbidden
+127.0.0.1 - - [23/Dec/2026 15:42:20] "POST /decision HTTP/1.1" 403 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "POST /decision HTTP/1.1" 303 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "POST /decision HTTP/1.1" 303 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:42:20] "GET / HTTP/1.1" 200 -
+ok
+test_model_abstains_and_preserves_report_identity (test_logpilot.Tests.test_model_abstains_and_preserves_report_identity) ... ok
+test_model_cli_opt_in (test_logpilot.Tests.test_model_cli_opt_in) ... ok
+test_model_separate_synthetic_examples (test_logpilot.Tests.test_model_separate_synthetic_examples) ... ok
+test_priority_evidence_and_repeated_alerts (test_logpilot.Tests.test_priority_evidence_and_repeated_alerts) ... ok
+test_single_service_demo (test_logpilot.Tests.test_single_service_demo) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.873s
+
+OK
